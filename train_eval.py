@@ -29,11 +29,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 # change this if your features folder is somewhere else
-FEATURES_DIR = Path(r"C:\Users\garyc\Desktop\New folder\food-identification-cp467\features")
+FEATURES_DIR = Path(__file__).resolve().parent / "features"
 
 # True = tune on a 3,000 image sample
 # False = tune on all 15,000 training images
-QUICK_MODE = True
+QUICK_MODE = False
 QUICK_TUNE_SIZE = 3000
 
 SEED = 42
@@ -69,7 +69,7 @@ def make_search_spaces():
         {
             "clf__kernel": ["rbf"],
             "clf__C": [0.1, 1, 10, 100],
-            "clf__gamma": [0.001, 0.01, 0.1],
+            "clf__gamma": [0.0001, 0.0003, 0.001, 0.01, 0.1],
         },
         {
             "clf__kernel": ["linear"],
@@ -90,6 +90,20 @@ def tune(name, pipe, grid, X, y, cv):
     print(f"{name} tuning took {time.time() - start:.1f}s")
     print(f"{name} best params: {search.best_params_}")
     print(f"{name} best CV macro F1: {search.best_score_:.4f}")
+
+    import pandas as pd
+
+    cv_df = pd.DataFrame(search.cv_results_)
+
+    cv_df.to_csv(
+        OUT_DIR / f"{name}_cv_results.csv",
+        index=False
+    )
+
+    print(
+        f"{name} best CV standard deviation: "
+        f"{cv_df.loc[search.best_index_, 'std_test_score']:.4f}"
+    )
     return search
 
 
@@ -120,6 +134,8 @@ def train_and_test(name, pipe, best_params, X_train, y_train, X_test, y_test):
 
 def save_outputs(name, results, preds, y_test, names):
     """Task 5: Save the per-class report and the confusion matrix plot."""
+    np.save(OUT_DIR / f"{name}_predictions.npy", preds)
+    np.save(OUT_DIR / "y_test.npy", y_test)
     report = classification_report(y_test, preds, target_names=names, digits=3)
     print(f"\n{name} per-class report:\n{report}")
     (OUT_DIR / f"{name}_report.txt").write_text(report)

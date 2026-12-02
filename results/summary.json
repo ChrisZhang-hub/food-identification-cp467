@@ -1,44 +1,44 @@
 {
-  "quick_mode": true,
-  "tune_size": 3000,
-  "n_features": 1822,
+  "quick_mode": false,
+  "tune_size": 15000,
+  "n_features": 2030,
   "KNN": {
     "best_params": {
       "clf__metric": "manhattan",
       "clf__n_neighbors": 1
     },
-    "accuracy": 0.13,
-    "macro_f1": 0.12115525367241183,
-    "train_time_s": 0.2576773166656494,
-    "predict_time_total_s": 18.633166313171387,
-    "predict_time_per_image_ms": 3.726633262634277,
-    "best_cv_macro_f1": 0.10017160269070366,
+    "accuracy": 0.1316,
+    "macro_f1": 0.1205468600568973,
+    "train_time_s": 0.11664223670959473,
+    "predict_time_total_s": 17.38255476951599,
+    "predict_time_per_image_ms": 3.476510953903198,
+    "best_cv_macro_f1": 0.10933187989951446,
     "top_confusions": [
-      "greek_salad -> pizza: 85",
-      "poutine -> pizza: 77",
-      "waffles -> pizza: 75",
-      "fried_rice -> pizza: 75",
-      "omelette -> pizza: 73"
+      "caesar_salad -> fried_rice: 83",
+      "poutine -> pizza: 76",
+      "greek_salad -> fried_rice: 71",
+      "pizza -> fried_rice: 68",
+      "tacos -> fried_rice: 67"
     ]
   },
   "SVM": {
     "best_params": {
-      "clf__C": 1,
-      "clf__gamma": 0.001,
+      "clf__C": 100,
+      "clf__gamma": 0.0003,
       "clf__kernel": "rbf"
     },
-    "accuracy": 0.3416,
-    "macro_f1": 0.3334912798993687,
-    "train_time_s": 130.65049123764038,
-    "predict_time_total_s": 63.38604235649109,
-    "predict_time_per_image_ms": 12.677208471298218,
-    "best_cv_macro_f1": 0.1904728437970819,
+    "accuracy": 0.3624,
+    "macro_f1": 0.3601428452618925,
+    "train_time_s": 161.46499800682068,
+    "predict_time_total_s": 58.957817792892456,
+    "predict_time_per_image_ms": 11.79156355857849,
+    "best_cv_macro_f1": 0.32211016651925745,
     "top_confusions": [
-      "ice_cream -> chocolate_cake: 44",
-      "ramen -> pho: 40",
-      "hot_dog -> french_fries: 34",
-      "steak -> chocolate_cake: 31",
-      "tacos -> caesar_salad: 30"
+      "greek_salad -> caesar_salad: 39",
+      "ramen -> pho: 33",
+      "caesar_salad -> greek_salad: 32",
+      "ice_cream -> chocolate_cake: 31",
+      "hot_dog -> french_fries: 27"
     ]
   }
 }
